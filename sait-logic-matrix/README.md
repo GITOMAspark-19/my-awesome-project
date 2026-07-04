@@ -1,20 +1,29 @@
-# The SAIT Cross-Disciplinary Logic Matrix
+# The SAIT Ultra-Instinctual Cross-Disciplinary Knowledge Core & Parametric CAD Suite
 
-A production-ready engineering dashboard that fuses the SAIT Civil Engineering
-Technology (Construction Management Major) curriculum into one unbroken,
-multi-variable feedback loop. A single natural-language command drives
-structural, geotechnical, fiscal, legal, and CAD-automation outputs.
+A production-ready engineering dashboard fusing 24 SAIT Civil Engineering
+Technology curriculum modules into one unbroken multi-variable feedback loop.
+A single natural-language command drives structural, geotechnical, hydraulic,
+fiscal, scheduling, legal, safety, surveying, and CAD-automation outputs.
 
-## Curriculum Integration
+## 24-Course Knowledge Core
 
-| Module | Courses | Function |
+| Core | Courses | Function |
 |---|---|---|
-| NLP Gateway | COMP 261 | Parses span, load, and soil condition from raw dictation |
-| Statics & Steel Design | STCS 200, SMTL 246, CIVL 351 | M_max = PL/4, required Sx, W-profile selection (Fy=345 MPa, SF=1.67) |
-| Geotechnical | CIVL 226, CIVL 326 | Square footing width & depth from bearing capacity (SF=2.5) |
-| Estimating & Economics | ESTM 262, ESTM 360, CIVL 356 | Steel mass takeoff, 5% waste, labour hours, total CAD cost |
-| Contracts & CPM | CIVL 312, CIVL 315 | Liquidated damages: min(overrun × $1500/day, 10% of contract) |
-| CAD Automation | CIVL 201 | Downloadable parametric AutoCAD `.SCR` payload |
+| Statics & Structures | STCS 200, SMTL 246, CIVL 351, CIVL 353, CIVL 354 | Reactions/SFD/BMD, Sx & deflection checks, CISC W-shape selection, rebar area/spacing/ld, timber alternative |
+| Geotechnical & Hydraulics | CIVL 226, CIVL 326, CIVL 242, CIVL 342 | USCS classification, effective stress, Terzaghi-style footing sizing, Rankine lateral pressure, Manning pipe capacity, rational-method runoff |
+| Quantity & Finance | ESTM 262, ESTM 360, CIVL 356 | Steel/concrete/rebar/excavation takeoff, costed bid with 15% OH&P, PV of LD exposure, ROI |
+| Project Management | CIVL 201, CIVL 315, CIVL 316 | WBS phases, CPM duration & float, crane radius & staging |
+| Legal & Safety | CIVL 312, CIVL 212, CIVL 112 | CCDC liquidated damages with 10% cap, ethics review triggers, hazard flags |
+| Surveying & Graphics | SURV 200, SURV 300, CIVL 101 | Closed traverse, UTM mapping, BIM grid spacing |
+| Applied Sciences & Data | MATH 238, CIVL 115, COMP 261 | Governing equations, concrete mix design (w/c 0.45), NLP parsing |
+
+## Universal Parametric CAD Pipeline
+
+Terminal 2 generates a multi-layered AutoCAD `.SCR` payload with standard
+layers (Structural_Steel C3, Foundation_Concrete C4, Reinforcement_Rebar C1,
+Annotations_Dimensions C7), XLINE axis grids, PLINE beam profile, footings
+with excavation boundaries, 15M rebar mat, and DIMLINEAR annotations —
+downloadable and runnable in AutoCAD via the `SCRIPT` command.
 
 ## Run
 

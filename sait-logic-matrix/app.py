@@ -1,4 +1,4 @@
-"""The SAIT Cross-Disciplinary Logic Matrix — Streamlit dashboard shell."""
+"""The SAIT Ultra-Instinctual Cross-Disciplinary Knowledge Core & Parametric CAD Suite."""
 
 import json
 
@@ -7,7 +7,7 @@ import streamlit as st
 from engine import SAITUnifiedLogicEngine
 
 st.set_page_config(
-    page_title="The SAIT Cross-Disciplinary Logic Matrix",
+    page_title="SAIT Knowledge Core & Parametric CAD Suite",
     page_icon="🏗️",
     layout="wide",
 )
@@ -28,18 +28,19 @@ st.markdown(
     .terminal {
         background-color: #050505; border: 1px solid #00ff9c; padding: 1rem;
         font-family: 'Courier New', monospace; color: #00ff9c;
-        white-space: pre-wrap; overflow-x: auto; min-height: 200px;
+        white-space: pre-wrap; overflow-x: auto; max-height: 520px; overflow-y: auto;
     }
+    .cadterm { border-color: #00bfff; color: #00bfff; }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
-st.title("THE SAIT CROSS-DISCIPLINARY LOGIC MATRIX")
+st.title("THE SAIT ULTRA-INSTINCTUAL KNOWLEDGE CORE")
 st.caption(
-    "STCS 200 · SMTL 246 · CIVL 351 · CIVL 226 · CIVL 326 · ESTM 262 · "
-    "ESTM 360 · CIVL 356 · CIVL 312 · CIVL 315 · CIVL 201 · COMP 261 — "
-    "one unbroken multi-variable feedback loop."
+    "24-course cross-disciplinary logic matrix · Statics & Structures · Geotechnical & "
+    "Hydraulics · Quantity Surveying · Project Management · Legal & Safety · Surveying & "
+    "Geomatics · Applied Sciences — one unbroken multi-variable feedback loop."
 )
 
 control_col, output_col = st.columns([1, 2], gap="large")
@@ -52,14 +53,14 @@ with control_col:
             "Optimize structural matrix over a span of 6.0m handling a "
             "concentrated load of 75kN built directly over soft_silt conditions."
         ),
-        height=220,
+        height=280,
         help="Natural-language command containing span (m), load (kN), and soil condition.",
     )
     project_value = st.number_input(
         "Total Contract Value (CAD)", min_value=0.0, value=300000.0, step=10000.0
     )
     actual_days = st.number_input(
-        "Project Execution Timeline Days", min_value=0, value=68, step=1
+        "Allocated Project Schedule Days", min_value=0, value=68, step=1
     )
     execute = st.button("⚡ EXECUTE MASTER DICTATION")
 
@@ -75,22 +76,32 @@ with output_col:
             scr_payload = result["AUTOCAD_SCRIPT_PAYLOAD"]
             json_view = {k: v for k, v in result.items() if k != "AUTOCAD_SCRIPT_PAYLOAD"}
 
-            st.subheader("TERMINAL 1 — CROSS-DISCIPLINARY JSON MATRIX")
+            structural = json_view["STATICS_AND_STRUCTURES"]
+            finance = json_view["QUANTITY_AND_FINANCE"]
+            geo = json_view["GEOTECHNICAL_AND_HYDRAULICS"]
+            legal = json_view["LEGAL_AND_SAFETY"]
+
+            m1, m2, m3, m4 = st.columns(4)
+            m1.metric("Profile", structural["CIVL 351 — Structural Steel Design"]["Selected Profile"])
+            m2.metric("Bid Total", f"${finance['ESTM 360 — Cost Estimating & Tendering']['Bid Total incl. 15% OH&P (CAD)']:,.2f}")
+            m3.metric("Footing", f"{geo['CIVL 326 — Foundation Engineering']['Footing Width (m)']} m")
+            m4.metric("LD Assessed", f"${legal['CIVL 312 — Construction Law & Contracts']['Liquidated Damages Assessed (CAD)']:,.2f}")
+
+            st.subheader("TERMINAL 1 — 24-COURSE CROSS-DISCIPLINARY JSON MATRIX")
             st.markdown(
                 f"<div class='terminal'>{json.dumps(json_view, indent=2, ensure_ascii=False)}</div>",
                 unsafe_allow_html=True,
             )
 
-            m1, m2, m3, m4 = st.columns(4)
-            m1.metric("Profile", json_view["STRUCTURAL_METRICS"]["Selected Profile"])
-            m2.metric("Cost (CAD)", f"${json_view['QUANTITY_TAKE_OFF']['Total Cost (CAD)']:,.2f}")
-            m3.metric("Footing Width", f"{json_view['GEOTECHNICAL_ANALYSIS']['Footing Width (m)']} m")
-            m4.metric("LD Assessed", f"${json_view['LEGAL_COMPLIANCE']['Liquidated Damages Assessed (CAD)']:,.2f}")
-
-            st.subheader("TERMINAL 2 — AUTOCAD .SCR PARAMETRIC PAYLOAD")
-            st.markdown(f"<div class='terminal'>{scr_payload}</div>", unsafe_allow_html=True)
+            st.subheader("TERMINAL 2 — UNIVERSAL CAD GENERATION & INJECTION SUITE")
+            st.caption(
+                "Multi-layered AutoCAD .SCR payload — Structural_Steel (C3) · "
+                "Foundation_Concrete (C4) · Reinforcement_Rebar (C1) · "
+                "Annotations_Dimensions (C7). Run in AutoCAD via the SCRIPT command."
+            )
+            st.markdown(f"<div class='terminal cadterm'>{scr_payload}</div>", unsafe_allow_html=True)
             st.download_button(
-                "⬇ DOWNLOAD .SCR PAYLOAD",
+                "⬇ DOWNLOAD SCRIPT (.scr)",
                 data=scr_payload,
                 file_name="sait_matrix_payload.scr",
                 mime="text/plain",
